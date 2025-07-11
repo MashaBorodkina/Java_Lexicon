@@ -1,4 +1,4 @@
-package se.lexicon.mb.OOP;
+package se.lexicon.mb.OOP.TODO;
 
 public class TodoItemTask {
     private int id;
