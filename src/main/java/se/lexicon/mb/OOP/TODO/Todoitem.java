@@ -1,6 +1,7 @@
 package se.lexicon.mb.OOP.TODO;
 
 import java.time.LocalDate;
+import java.util.Objects;
 
 public class Todoitem {
     private int id;
@@ -50,18 +51,38 @@ public class Todoitem {
         return creator;
     }
 
-    public String getSummary() {
+    @Override
+    public String toString() {
         StringBuilder summary = new StringBuilder();
         summary.append("id: ").append(id)
                 .append(", title:").append(title)
                 .append(", description:").append(description)
                 .append(", deadline:").append(deadline)
-                .append(", is done:").append(done)
-                .append(", creator:").append(creator.getSummary());
+                .append(", is done:").append(done);
         return summary.toString();
     }
-    public boolean isOverdue(){
-        if (LocalDate.now().isAfter(deadline));
-        return true;
+    public boolean isOverdue() {
+        return LocalDate.now().isAfter(deadline);
     }
+
+
+    @Override
+    public int hashCode(){
+        return Objects.hash(id, title, description, deadline, done);
+    }
+
+   @Override
+    public boolean equals(Object o) {
+        if(o==this){
+            return true;
+        } if(!(o instanceof Todoitem)){
+            return false;
+       }
+        Todoitem field = (Todoitem) o;
+        return id==field.id
+                && title.equals(field.title)
+                && description.equals(field.description)
+                && deadline.equals(field.deadline)
+                && done==field.done;
+   }
 }
