@@ -1,5 +1,7 @@
 package se.lexicon.mb.OOP.TODO;
 
+import java.util.Objects;
+
 public class TodoItemTask {
     private int id;
     private boolean assigned;
@@ -34,12 +36,32 @@ public class TodoItemTask {
     public Person getAssignee(){
         return assignee;
     }
-    public String getSummary(){
+
+    @Override
+    public String toString(){
         StringBuilder summary = new StringBuilder();
         summary.append("id:").append(id)
                 .append(", assigned:").append(assigned)
-                .append(", ToDoItem ").append(todoItem)
-                .append("assignee").append(assignee.getSummary());
+                .append(", ToDoItem ").append(todoItem);
         return summary.toString();
     }
+
+    @Override
+    public int hashCode(){
+        return Objects.hash(id, assigned, todoItem);
+    }
+
+  @Override
+    public boolean equals(Object o){
+        if(o==this){
+            return true;
+        }
+        if(!(o instanceof TodoItemTask)){
+            return false;
+        }
+        TodoItemTask field = (TodoItemTask) o;
+        return id==field.id
+                && assigned== field.assigned
+                && todoItem.equals(field.todoItem);
+  }
 }
