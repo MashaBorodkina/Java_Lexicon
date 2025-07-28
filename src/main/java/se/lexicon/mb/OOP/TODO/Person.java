@@ -1,10 +1,13 @@
 package se.lexicon.mb.OOP.TODO;
 
+import java.util.Objects;
+
 public class Person {
     private int id;
     private String firstName;
     private String lastName;
     private String email;
+    private AppUser credentials;
 
     public Person (int id, String firstName, String lastName, String email) {
         if(firstName==null || firstName.trim().isEmpty()){
@@ -34,12 +37,40 @@ public class Person {
         return email;
     }
 
-    public String getSummary(){
+    public AppUser getCredentials() {
+        return credentials;
+    }
+
+    public void setCredentials(AppUser credentials) {
+        this.credentials = credentials;
+    }
+
+    @Override
+    public String toString(){
         StringBuilder summary = new StringBuilder();
         summary.append("id:").append(id)
                 .append(", name:").append(firstName).append(" ").append(lastName)
                 .append(", email:").append(email);
         return summary.toString();
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, firstName, lastName, email);
+    }
+
+    @Override
+    public boolean equals(Object o){
+        if(this==o){
+            return true;
+        }
+        if (!(o instanceof Person)){
+            return false;
+        }
+        Person field = (Person) o;
+        return id==field.id && firstName.equals(field.firstName)
+                && lastName.equals(field.lastName)
+                && email.equals(field.email);
     }
 
 }
