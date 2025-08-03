@@ -13,7 +13,7 @@ public class TodoItemIdSequencer {
         return SingletonHelper.ID_SEQUENCER;
     }
 
-    public int nextId(){
+    public synchronized int nextId(){
         return ++currentId;
     }
 
@@ -21,7 +21,7 @@ public class TodoItemIdSequencer {
         return currentId;
     }
 
-    public static void setCurrentId(int currentId) {
+    static void setCurrentId(int currentId) {
         TodoItemIdSequencer.currentId = currentId;
     }
 }

@@ -14,7 +14,7 @@ public class PersonIdSequencer {
             return SingletonHelper.ID_SEQUENCER;
         }
 
-        public int nextId(){
+        public synchronized int nextId(){
             return ++currentId;
         }
 
@@ -22,7 +22,7 @@ public class PersonIdSequencer {
         return currentId;
     }
 
-    public static void setCurrentId(int currentId) {
+    static void setCurrentId(int currentId) {
         PersonIdSequencer.currentId = currentId;
     }
 }
