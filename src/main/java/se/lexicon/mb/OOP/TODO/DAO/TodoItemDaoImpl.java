@@ -63,7 +63,7 @@ public class TodoItemDaoImpl implements TodoItemDao{
     }
     @Override
     public void remove (int id){
-        items.remove(items.stream().filter(todoItem -> todoItem.getId()==id)
-                .findFirst().orElse(null));
+        items.stream().filter(todoItem -> todoItem.getId()==id)
+                .findFirst().ifPresent(items::remove);
     }
 }
