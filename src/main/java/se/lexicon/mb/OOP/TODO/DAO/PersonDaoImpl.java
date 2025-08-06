@@ -7,11 +7,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PersonDaoImpl implements PersonDao {
-    private List<Person> persons;
+    // List to store all registered users
+    private List<Person> persons = new ArrayList<>();
 
-    public PersonDaoImpl() {
-        this.persons = new ArrayList<>();
+    //Singleton
+    private static PersonDaoImpl instance;
+
+    private PersonDaoImpl() {}
+
+    public static PersonDaoImpl getInstance() {
+        if(instance==null){
+            instance = new PersonDaoImpl();
+        }
+        return instance;
     }
+
     @Override
     public Person persist (Person person) {
         if (!persons.contains(person)){

@@ -10,11 +10,21 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class TodoItemDaoImpl implements TodoItemDao{
-    private List<TodoItem> items;
+    // List to store all registered users
+    private List<TodoItem> items = new ArrayList<>();
 
-    public TodoItemDaoImpl(){
-        this.items = new ArrayList<>();
+    //Singleton
+
+    private static TodoItemDaoImpl instance;
+    private TodoItemDaoImpl(){}
+
+    private static TodoItemDaoImpl getInstance(){
+        if(instance==null) {
+            instance = new TodoItemDaoImpl();
+        }
+        return instance;
     }
+
     @Override
     public TodoItem persist (TodoItem item) {
         items.add(item);

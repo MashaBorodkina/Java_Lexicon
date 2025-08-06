@@ -7,11 +7,22 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class AppUserDaoImpl implements AppUserDao{
-    private List<AppUser> users;
+    // List to store all registered users
+    private List<AppUser> users = new ArrayList<>();
 
-    public AppUserDaoImpl(){
-        this.users = new ArrayList<>();
+
+    //Singleton
+    private static AppUserDaoImpl instance;
+
+    private AppUserDaoImpl(){}
+
+    public static AppUserDaoImpl getInstance(){
+        if (instance == null) {
+            instance = new AppUserDaoImpl();
+        }
+        return instance;
     }
+
     @Override
     public AppUser persist (AppUser user) {
         if (!users.contains(user)){
