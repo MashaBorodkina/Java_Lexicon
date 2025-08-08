@@ -62,6 +62,31 @@ public class AppUserTest {
     }
 
     @Test
+    void setPassword_shouldThrowExceptionWhenEmpty() {
+        AppUser user = new AppUser("Maria", "password123", AppRole.ROLE_APP_USER);
+        assertThrows(IllegalArgumentException.class, () -> user.setPassword("  "));
+    }
+
+    @Test
+    void setUsername_shouldThrowExceptionWhenNull() {
+        AppUser user = new AppUser("Maria", "password123", AppRole.ROLE_APP_USER);
+        assertThrows(IllegalArgumentException.class, () -> user.setUsername(null));
+    }
+
+    @Test
+    void setRole_shouldThrowExceptionWhenNull() {
+        AppUser user = new AppUser("Maria", "password123", AppRole.ROLE_APP_USER);
+        assertThrows(IllegalArgumentException.class, () -> user.setRole(null));
+    }
+
+    @Test
+    void setRole_shouldUpdateRole() {
+        AppUser user = new AppUser("Maria", "password123", AppRole.ROLE_APP_USER);
+        user.setRole(AppRole.ROLE_APP_ADMIN);
+        assertEquals(AppRole.ROLE_APP_ADMIN, user.getRole());
+    }
+
+    @Test
     void testHashCode_sameUser_returnTrue(){
         AppUser user1 = new AppUser("Anna", "password123", AppRole.ROLE_APP_USER);
         AppUser user2 = new AppUser("Anna", "password456", AppRole.ROLE_APP_USER);
