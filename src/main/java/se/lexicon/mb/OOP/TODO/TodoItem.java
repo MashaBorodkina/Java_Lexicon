@@ -4,35 +4,56 @@ import java.time.LocalDate;
 import java.util.Objects;
 
 public class TodoItem {
-    private int id;
+    private int id; // Unique identifier create by TodoItemSequencer
     String title;
     String description;
     LocalDate deadline;
-    boolean done;
-    Person creator;
+    boolean done; // Completion status
+    Person creator; // Person who created the task
 
-    public TodoItem(int id, String title, LocalDate deadline, Person creator) {
-        if(title == null || title.trim().isEmpty()){
+    // Constructor to create a new TodoItem
+    public TodoItem(String title, String description, LocalDate deadline, Person creator) {
+        this.setTitle(title);
+        this.setDescription(description);
+        this.done = false;
+        this.setDeadline(deadline);
+        this.creator = Objects.requireNonNull(creator, "Creator cannot be null");
+    }
+
+    // Set unique ID (can only be set once)
+    public void setId(int id) {
+        if (this.id != 0) throw new IllegalStateException("ID already set");
+        this.id = id;
+    }
+
+    // Validate and set title
+    public void setTitle(String title) {
+        if(title == null || title.trim().isEmpty())
             throw new IllegalArgumentException("Title cannot be null or empty");
-        }
-        if(deadline == null) {
-            throw new IllegalArgumentException("Deadline cannot be null or empty");
-        }
-        if (LocalDate.now().isAfter(deadline)) {
+        this.title = title.trim();
+    }
+
+    // Set description (empty if null)
+    public void setDescription(String description){
+        this.description = (description == null) ? "" : description.trim();
+    }
+
+    // Validate and set deadline
+    public void setDeadline(LocalDate deadline) {
+        Objects.requireNonNull(deadline, "Deadline cannot be null");
+        if (deadline.isBefore(LocalDate.now())) {
             System.out.println("Attention! You have missed the deadline!");
         }
-        this.id = id;
-        this.title = title;
         this.deadline = deadline;
-        this.creator = creator;
     }
-    public void setDescription(String description){
-        this.description = description;
-    }
+
+    // Mark task as done or not done
     public void setDone(boolean done) {
         this.done = done;
     }
-    public int getId () {
+
+    // Getters
+   public int getId () {
         return id;
     }
     public String getTitle(){
@@ -44,33 +65,40 @@ public class TodoItem {
     public LocalDate getDeadline(){
         return deadline;
     }
-    public boolean getDone() {
+
+    public boolean isDone() {
         return done;
     }
+
     public Person getCreator(){
         return creator;
     }
 
-    @Override
+    // String representation of the object
+   @Override
     public String toString() {
-        StringBuilder summary = new StringBuilder();
-        summary.append("id: ").append(id)
-                .append(", title:").append(title)
-                .append(", description:").append(description)
-                .append(", deadline:").append(deadline)
-                .append(", is done:").append(done);
-        return summary.toString();
+        return "TodoItem{" +
+                "id=" + id +
+                ", title='" + title + '\'' +
+                ", description='" + description + '\'' +
+                ", deadline=" + deadline +
+                ", done=" + done +
+                ", creator=" + creator.getFirstName() + " " + creator.getLastName() +
+                '}';
     }
+
+    // Check if the task is overdue
     public boolean isOverdue() {
         return LocalDate.now().isAfter(deadline);
     }
 
-
+    // Hash code based on selected fields
     @Override
     public int hashCode(){
         return Objects.hash(id, title, description, deadline, done);
     }
 
+    // Equality check
    @Override
     public boolean equals(Object o) {
         if(o==this){
