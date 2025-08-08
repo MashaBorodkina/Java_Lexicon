@@ -3,24 +3,18 @@ package se.lexicon.mb.OOP.TODO;
 import java.util.Objects;
 
 public class AppUser {
-    private String username;
+    private String username; // Username acts as a unique identifier (login) for AppUser
     private String password;
-    private AppRole role;
+    private AppRole role; // Role of the user (ROLE_APP_USER or ROLE_APP_ADMIN)
 
+    // Constructor with validation through setters
     public AppUser (String username, String password, AppRole role) {
-        if(username==null || username.trim().isEmpty()){
-            throw new IllegalArgumentException("Username cannot be null or empty");
-        }
-        if(password==null || password.trim().isEmpty()){
-            throw new IllegalArgumentException("Password cannot be null or empty");
-        }
-        if(role==null){
-            throw new IllegalArgumentException("Password cannot be null or empty");
-        }
-        this.username = username;
-        this.password = password;
-        this.role = role;
+        this.setUsername(username);
+        this.setPassword(password);
+        this.setRole(role);
     }
+
+    // Getters
     public String getUsername() {
         return username;
     }
@@ -33,23 +27,37 @@ public class AppUser {
         return role;
     }
 
+    // Setter for password with validation
     public void setPassword(String password) {
-        this.password = password;
+        if(password==null || password.trim().isEmpty()){
+            throw new IllegalArgumentException("Password cannot be null or empty");
+        }
+        this.password = password.trim();
     }
 
+    // Setter for username with validation
     public void setUsername(String username) {
-        this.username = username;
+        if(username==null || username.trim().isEmpty()){
+            throw new IllegalArgumentException("Username cannot be null or empty");
+        }
+        this.username = username.trim();
     }
 
+    // Setter for role with validation
     public void setRole(AppRole role) {
+        if(role==null){
+            throw new IllegalArgumentException("Role cannot be null");
+        }
         this.role = role;
     }
 
+    // Overridden hashCode without including password
     @Override
     public int hashCode() {
         return Objects.hash(username, role);
     }
 
+    // Overridden equals without including password
     @Override
     public boolean equals(Object o) {
         if(this == o) { //to compare common
@@ -62,11 +70,12 @@ public class AppUser {
         return username.equals(field.username) && role==field.role; //to check by fields
     }
 
+    // Overridden toString without including password
     @Override
     public String toString() {
         StringBuilder st = new StringBuilder();
         st.append("AppUser{username = ").append(username)
-                .append(", role = ").append(role);
+                .append(", role = ").append(role).append("}");
         return st.toString();
     }
 }
