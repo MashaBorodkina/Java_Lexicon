@@ -3,7 +3,7 @@ package se.lexicon.mb.OOP.TODO;
 import java.time.LocalDate;
 import java.util.Objects;
 
-public class Todoitem {
+public class TodoItem {
     private int id;
     String title;
     String description;
@@ -11,7 +11,7 @@ public class Todoitem {
     boolean done;
     Person creator;
 
-    public Todoitem (int id, String title, LocalDate deadline, Person creator) {
+    public TodoItem(int id, String title, LocalDate deadline, Person creator) {
         if(title == null || title.trim().isEmpty()){
             throw new IllegalArgumentException("Title cannot be null or empty");
         }
@@ -75,10 +75,10 @@ public class Todoitem {
     public boolean equals(Object o) {
         if(o==this){
             return true;
-        } if(!(o instanceof Todoitem)){
+        } if(!(o instanceof TodoItem)){
             return false;
        }
-        Todoitem field = (Todoitem) o;
+        TodoItem field = (TodoItem) o;
         return id==field.id
                 && title.equals(field.title)
                 && description.equals(field.description)
