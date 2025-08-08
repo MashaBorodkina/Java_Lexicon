@@ -1,7 +1,6 @@
 package se.lexicon.mb.OOP.TODO.DAO;
 
 import se.lexicon.mb.OOP.TODO.TodoItemTask;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;

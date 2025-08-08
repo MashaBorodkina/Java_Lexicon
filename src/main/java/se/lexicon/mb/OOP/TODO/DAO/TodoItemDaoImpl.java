@@ -1,8 +1,7 @@
 package se.lexicon.mb.OOP.TODO.DAO;
 
-import se.lexicon.mb.OOP.TODO.Person;
-import se.lexicon.mb.OOP.TODO.TodoItem;
 
+import se.lexicon.mb.OOP.TODO.TodoItem;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collection;
