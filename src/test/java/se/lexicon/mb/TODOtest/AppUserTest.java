@@ -9,8 +9,8 @@ import static org.junit.jupiter.api.Assertions.*;
 public class AppUserTest {
     @Test
     void testConstructorAndGetters() {
-        AppUser user = new AppUser("Maria Borodkina", "password123", AppRole.ROLE_APP_USER);
-        assertEquals("Maria Borodkina", user.getUsername());
+        AppUser user = new AppUser("Maria", "password123", AppRole.ROLE_APP_USER);
+        assertEquals("Maria", user.getUsername());
         assertEquals("password123", user.getPassword());
         assertEquals (AppRole.ROLE_APP_USER, user.getRole());
     }
@@ -73,6 +73,13 @@ public class AppUserTest {
     void testHashCode_differentUsers_returnTrue(){
         AppUser user1 = new AppUser("Maria", "password123", AppRole.ROLE_APP_USER);
         AppUser user2 = new AppUser("Anna", "password456", AppRole.ROLE_APP_USER);
-        assertEquals(user1.hashCode(), user2.hashCode());
+        assertNotEquals(user1.hashCode(), user2.hashCode());
+    }
+
+    @Test
+    void testToString_returnTrue(){
+        AppUser user1 = new AppUser("Maria", "password123", AppRole.ROLE_APP_USER);
+        String expected = "AppUser{username = Maria, role = ROLE_APP_USER}";
+        assertEquals(expected, user1.toString());
     }
 }
