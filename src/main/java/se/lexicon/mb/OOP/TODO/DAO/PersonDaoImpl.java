@@ -1,6 +1,8 @@
 package se.lexicon.mb.OOP.TODO.DAO;
 
 import se.lexicon.mb.OOP.TODO.Person;
+import se.lexicon.mb.OOP.TODO.sequencer.PersonIdSequencer;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,16 +21,10 @@ public class PersonDaoImpl implements PersonDao {
      */
     private static PersonDaoImpl instance;
 
-    /**
-     * Private constructor prevents creating objects from outside the class.
-     */
+
     private PersonDaoImpl() {}
 
-    /**
-     * Returns the single instance of the class.
-     * If it has not been created yet, it creates it.
-     */
-    public static PersonDaoImpl getInstance() {
+   public static PersonDaoImpl getInstance() {
         if(instance==null){
             instance = new PersonDaoImpl();
         }
@@ -46,10 +42,10 @@ public class PersonDaoImpl implements PersonDao {
 
     @Override
     public Person persist (Person person) {
-        if (!persons.contains(person)){
-            persons.add(person);
-            return person;
-        } return null;
+        if (!persons.contains(person))
+            person.setId(PersonIdSequencer.getInstance().nextId());
+        persons.add(person);
+        return person;
     }
 
     /**

@@ -2,6 +2,8 @@ package se.lexicon.mb.OOP.TODO.DAO;
 
 
 import se.lexicon.mb.OOP.TODO.TodoItem;
+import se.lexicon.mb.OOP.TODO.sequencer.TodoItemIdSequencer;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -24,15 +26,8 @@ public class TodoItemDaoImpl implements TodoItemDao{
      */
     private static TodoItemDaoImpl instance;
 
-    /**
-     * Private constructor prevents creating objects from outside the class.
-     */
     private TodoItemDaoImpl(){}
 
-    /**
-     * Returns the single instance of the class.
-     * If it has not been created yet, it creates it.
-     */
     private static TodoItemDaoImpl getInstance(){
         if(instance==null) {
             instance = new TodoItemDaoImpl();
@@ -49,6 +44,8 @@ public class TodoItemDaoImpl implements TodoItemDao{
      */
     @Override
     public TodoItem persist (TodoItem item) {
+        if(!items.contains(item))
+            item.setId(TodoItemIdSequencer.getInstance().nextId());
         items.add(item);
             return item;
     }
@@ -83,7 +80,7 @@ public class TodoItemDaoImpl implements TodoItemDao{
      */
     @Override
     public Collection<TodoItem> findAllByDoneStatus(boolean done){
-        return items.stream().filter(todoItem -> todoItem.getDone()==done)
+        return items.stream().filter(todoItem -> todoItem.isDone()==done)
                 .collect(Collectors.toList());
     }
 

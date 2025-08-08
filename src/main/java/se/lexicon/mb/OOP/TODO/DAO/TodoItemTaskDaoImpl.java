@@ -1,6 +1,8 @@
 package se.lexicon.mb.OOP.TODO.DAO;
 
 import se.lexicon.mb.OOP.TODO.TodoItemTask;
+import se.lexicon.mb.OOP.TODO.sequencer.TodoItemTaskIdSequencer;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -23,15 +25,8 @@ public class TodoItemTaskDaoImpl implements TodoItemTaskDao{
      */
     private static TodoItemTaskDaoImpl instance;
 
-    /**
-     * Private constructor prevents creating objects from outside the class.
-     */
     private TodoItemTaskDaoImpl() {}
 
-    /**
-     * Returns the single instance of the class.
-     * If it has not been created yet, it creates it.
-     */
     public static TodoItemTaskDaoImpl getInstance() {
         if (instance==null){
             instance = new TodoItemTaskDaoImpl();
@@ -49,6 +44,8 @@ public class TodoItemTaskDaoImpl implements TodoItemTaskDao{
      */
     @Override
     public TodoItemTask persist (TodoItemTask task){
+        if(!tasks.contains(task))
+            task.setId(TodoItemTaskIdSequencer.getInstance().nextId());
         tasks.add(task);
         return task;
     }
