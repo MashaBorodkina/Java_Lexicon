@@ -1,21 +1,37 @@
 package se.lexicon.mb.OOP.TODO.DAO;
 
 import se.lexicon.mb.OOP.TODO.AppUser;
-
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
+/**
+ * Implementation of the AppUserDao interface.
+ * Stores AppUser objects in memory and provides CRUD operations.
+ * Uses the Singleton pattern to ensure only one DAO instance exists.
+ */
 public class AppUserDaoImpl implements AppUserDao{
     // List to store all registered users
     private List<AppUser> users = new ArrayList<>();
 
 
-    //Singleton
+    // --------------- Singleton --------------------
+
+    /**
+     * Holds the single instance of this DAO implementation.
+     */
     private static AppUserDaoImpl instance;
 
+    /**
+     * Private constructor prevents instantiation from outside the class.
+     */
     private AppUserDaoImpl(){}
 
+    /**
+     * Returns the single instance of this DAO.
+     * Creates it if it does not already exist.
+     *
+     * @return the single AppUserDaoImpl instance
+     */
     public static AppUserDaoImpl getInstance(){
         if (instance == null) {
             instance = new AppUserDaoImpl();
@@ -23,6 +39,14 @@ public class AppUserDaoImpl implements AppUserDao{
         return instance;
     }
 
+    // ---------------- CRUD methods ----------------
+
+    /**
+     * Adds a new AppUser to the list if it does not already exist.
+     *
+     * @param user the AppUser object to be added
+     * @return the same AppUser object if added, or null if it already exists
+     */
     @Override
     public AppUser persist (AppUser user) {
         if (!users.contains(user)){
@@ -31,26 +55,45 @@ public class AppUserDaoImpl implements AppUserDao{
         } return null;
     }
 
+    /**
+     * Retrieves all AppUser objects.
+     *
+     * @return a list containing all AppUser objects
+     */
     @Override
     public List<AppUser> findAll(){
         return users;
     }
 
+    /**
+     * Finds an AppUser by their username.
+     *
+     * @param username the username to search for (case-insensitive)
+     * @return the found AppUser or null if not found
+     */
     @Override
     public AppUser findByUsername(String username){
         return users.stream().filter(appUser -> appUser.getUsername()
                 .equalsIgnoreCase(username)).findFirst().orElse(null);
     }
-    //@Override
-    //public void remove(String username){
-        //AppUser userToRemove = null;
-        //for(AppUser user:users) {
-             //if(user.getUsername().equalsIgnoreCase(username)){
-                 //userToRemove = user;
-             //}
-        //}
-        //users.remove(userToRemove);
-    //}
+    /*
+    @Override
+    public void remove(String username){
+        AppUser userToRemove = null;
+        for(AppUser user:users) {
+             if(user.getUsername().equalsIgnoreCase(username)){
+                 userToRemove = user;
+             }
+        }
+        users.remove(userToRemove);
+    }
+    */
+
+    /**
+     * Removes an AppUser from the list by their username.
+     *
+     * @param username the username of the AppUser to remove
+     */
     @Override
     public void remove (String username){
        users.remove(users.stream().filter(appUser -> appUser.getUsername()
