@@ -1,10 +1,12 @@
 package se.lexicon.mb.OOP.TODO.DAO;
 
 import se.lexicon.mb.OOP.TODO.TodoItem;
-
 import java.time.LocalDate;
 import java.util.Collection;
 
+/**
+ * Defines operations for managing TodoItem objects.
+ */
 public interface TodoItemDao extends GenericDAO<TodoItem> {
     TodoItem findById(int id);
     Collection<TodoItem> findAllByDoneStatus(boolean done);
