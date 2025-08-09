@@ -1,8 +1,16 @@
 package se.lexicon.mb.OOP.TODO.DAO;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+
 import se.lexicon.mb.OOP.TODO.AppUser;
+import se.lexicon.mb.OOP.TODO.JsonUtil;
+import se.lexicon.mb.OOP.TODO.TodoItem;
+import se.lexicon.mb.OOP.TODO.sequencer.TodoItemIdSequencer;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 /**
  * Implementation of the AppUserDao interface.
@@ -13,6 +21,8 @@ public class AppUserDaoImpl implements AppUserDao{
     // List to store all registered users
     private List<AppUser> users = new ArrayList<>();
 
+    // Path to Json file
+    private final Path file = Path.of("data/users.json");
 
     // --------------- Singleton --------------------
 
@@ -98,5 +108,26 @@ public class AppUserDaoImpl implements AppUserDao{
     public void remove (String username){
        users.remove(users.stream().filter(appUser -> appUser.getUsername()
                     .equalsIgnoreCase(username)).findFirst().orElse(null));
+    }
+
+    // ===== JSON persistence =====
+    public void saveAll() {
+        JsonUtil.writeToFile(users, file);
+    }
+
+    public void loadAll() {
+        try {
+            if (!Files.exists(file)) return; // First run — file does not exist
+            List<AppUser> list = JsonUtil.readFromFile(
+                    file,
+                    new TypeReference<List<AppUser>>() {
+                    }
+            );
+            users.clear();
+            users.addAll(list);
+
+            } catch (Exception e) {
+            throw new RuntimeException("Failed to load AppUser from JSON", e);
+        }
     }
 }
