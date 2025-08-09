@@ -3,9 +3,7 @@ package se.lexicon.mb.OOP.TODO.DAO;
 import com.fasterxml.jackson.core.type.TypeReference;
 
 import se.lexicon.mb.OOP.TODO.JsonUtil;
-import se.lexicon.mb.OOP.TODO.TodoItem;
 import se.lexicon.mb.OOP.TODO.TodoItemTask;
-import se.lexicon.mb.OOP.TODO.sequencer.TodoItemIdSequencer;
 import se.lexicon.mb.OOP.TODO.sequencer.TodoItemTaskIdSequencer;
 
 import java.util.ArrayList;
@@ -98,7 +96,7 @@ public class TodoItemTaskDaoImpl implements TodoItemTaskDao{
      */
     @Override
     public Collection<TodoItemTask> findByPersonId(int personId) {
-        return tasks.stream().filter(task -> task.getAssignee().getId() == personId)
+        return tasks.stream().filter(task -> task.getAssignee() != null && task.getAssignee().getId() == personId)
                 .collect(Collectors.toList());
     }
 
@@ -131,9 +129,9 @@ public class TodoItemTaskDaoImpl implements TodoItemTaskDao{
 
             // Ensure the sequencer continues from the highest existing ID after loading items
             int maxId = tasks.stream().mapToInt(TodoItemTask::getId).max().orElse(0);
-            TodoItemIdSequencer.setCurrentId(maxId);
+            TodoItemTaskIdSequencer.setCurrentId(maxId);
         } catch (Exception e) {
-            throw new RuntimeException("Failed to load TodoItems from JSON", e);
+            throw new RuntimeException("Failed to load TodoItemsTask from JSON", e);
         }
     }
 }

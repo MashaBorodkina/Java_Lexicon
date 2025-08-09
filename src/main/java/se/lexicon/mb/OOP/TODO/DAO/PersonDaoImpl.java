@@ -4,9 +4,8 @@ import com.fasterxml.jackson.core.type.TypeReference;
 
 import se.lexicon.mb.OOP.TODO.JsonUtil;
 import se.lexicon.mb.OOP.TODO.Person;
-import se.lexicon.mb.OOP.TODO.TodoItem;
 import se.lexicon.mb.OOP.TODO.sequencer.PersonIdSequencer;
-import se.lexicon.mb.OOP.TODO.sequencer.TodoItemIdSequencer;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -123,9 +122,9 @@ public class PersonDaoImpl implements PersonDao {
 
             // Ensure the sequencer continues from the highest existing ID after loading items
             int maxId = persons.stream().mapToInt(Person::getId).max().orElse(0);
-            TodoItemIdSequencer.setCurrentId(maxId);
+            PersonIdSequencer.setCurrentId(maxId);
         } catch (Exception e) {
-            throw new RuntimeException("Failed to load TodoItems from JSON", e);
+            throw new RuntimeException("Failed to load Person from JSON", e);
         }
     }
 }
