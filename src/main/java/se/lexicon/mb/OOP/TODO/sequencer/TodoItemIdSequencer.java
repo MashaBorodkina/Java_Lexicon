@@ -55,7 +55,7 @@ public class TodoItemIdSequencer {
      *
      * @param currentId the new current ID
      */
-    static void setCurrentId(int currentId) {
+    public static void setCurrentId(int currentId) {
         TodoItemIdSequencer.currentId = currentId;
     }
 }
