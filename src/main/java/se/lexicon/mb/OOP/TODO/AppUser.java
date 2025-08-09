@@ -1,9 +1,11 @@
 package se.lexicon.mb.OOP.TODO;
 
 import java.util.Objects;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class AppUser {
     private String username; // Username acts as a unique identifier (login) for AppUser
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
     private AppRole role; // Role of the user (ROLE_APP_USER or ROLE_APP_ADMIN)
 
