@@ -1,12 +1,19 @@
 package se.lexicon.mb.OOP.TODO.DAO;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+
+import se.lexicon.mb.OOP.TODO.JsonUtil;
+import se.lexicon.mb.OOP.TODO.TodoItem;
 import se.lexicon.mb.OOP.TODO.TodoItemTask;
+import se.lexicon.mb.OOP.TODO.sequencer.TodoItemIdSequencer;
 import se.lexicon.mb.OOP.TODO.sequencer.TodoItemTaskIdSequencer;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 /**
  * Implementation of the TodoItemTaskDao interface.
@@ -17,6 +24,9 @@ import java.util.stream.Collectors;
 public class TodoItemTaskDaoImpl implements TodoItemTaskDao{
     // List to store all registered users
     private List<TodoItemTask> tasks = new ArrayList<>();
+
+    // Path to Json file
+    private final Path file = Path.of("data/todo-items-task.json");
 
     // ---------------- Singleton ----------------
 
@@ -101,5 +111,29 @@ public class TodoItemTaskDaoImpl implements TodoItemTaskDao{
     public void remove (int id){
         tasks.stream().filter(task -> task.getId()==id)
                 .findFirst().ifPresent(tasks::remove);
+    }
+
+    // ===== JSON persistence =====
+    public void saveAll() {
+        JsonUtil.writeToFile(tasks, file);
+    }
+
+    public void loadAll() {
+        try {
+            if (!Files.exists(file)) return; // First run — file does not exist
+            List<TodoItemTask> list = JsonUtil.readFromFile(
+                    file,
+                    new TypeReference<List<TodoItemTask>>() {
+                    }
+            );
+            tasks.clear();
+            tasks.addAll(list);
+
+            // Ensure the sequencer continues from the highest existing ID after loading items
+            int maxId = tasks.stream().mapToInt(TodoItemTask::getId).max().orElse(0);
+            TodoItemIdSequencer.setCurrentId(maxId);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to load TodoItems from JSON", e);
+        }
     }
 }
