@@ -1,10 +1,17 @@
 package se.lexicon.mb.OOP.TODO.DAO;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+
+import se.lexicon.mb.OOP.TODO.JsonUtil;
 import se.lexicon.mb.OOP.TODO.Person;
+import se.lexicon.mb.OOP.TODO.TodoItem;
 import se.lexicon.mb.OOP.TODO.sequencer.PersonIdSequencer;
+import se.lexicon.mb.OOP.TODO.sequencer.TodoItemIdSequencer;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 /**
  * Implementation of the PersonDao interface.
@@ -14,6 +21,9 @@ import java.util.List;
 public class PersonDaoImpl implements PersonDao {
     // List to store all registered users
     private List<Person> persons = new ArrayList<>();
+
+    // Path to Json file
+    private final Path file = Path.of("data/person.json");
 
     //---------------Singleton--------------------
     /**
@@ -42,10 +52,12 @@ public class PersonDaoImpl implements PersonDao {
 
     @Override
     public Person persist (Person person) {
-        if (!persons.contains(person))
+        if (!persons.contains(person)) {
             person.setId(PersonIdSequencer.getInstance().nextId());
-        persons.add(person);
-        return person;
+            persons.add(person);
+            return person;
+        }
+        return null;
     }
 
     /**
@@ -91,5 +103,29 @@ public class PersonDaoImpl implements PersonDao {
     public void remove (int id){
         persons.remove(persons.stream().filter(person -> person.getId()==id)
                 .findFirst().orElse(null));
+    }
+
+    // ===== JSON persistence =====
+    public void saveAll() {
+        JsonUtil.writeToFile(persons, file);
+    }
+
+    public void loadAll() {
+        try {
+            if (!Files.exists(file)) return; // First run — file does not exist
+            List<Person> list = JsonUtil.readFromFile(
+                    file,
+                    new TypeReference<List<Person>>() {
+                    }
+            );
+            persons.clear();
+            persons.addAll(list);
+
+            // Ensure the sequencer continues from the highest existing ID after loading items
+            int maxId = persons.stream().mapToInt(Person::getId).max().orElse(0);
+            TodoItemIdSequencer.setCurrentId(maxId);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to load TodoItems from JSON", e);
+        }
     }
 }
