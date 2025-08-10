@@ -1,7 +1,13 @@
 package se.lexicon.mb.OOP.TODO;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.time.LocalDate;
 import java.util.Objects;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 public class TodoItem {
     private int id; // Unique identifier create by TodoItemSequencer
@@ -12,7 +18,11 @@ public class TodoItem {
     Person creator; // Person who created the task
 
     // Constructor to create a new TodoItem
-    public TodoItem(String title, String description, LocalDate deadline, Person creator) {
+    @JsonCreator
+    public TodoItem(@JsonProperty("title") String title,
+                    @JsonProperty("description") String description,
+                    @JsonProperty("deadline") LocalDate deadline,
+                    @JsonProperty("creator") Person creator) {
         this.setTitle(title);
         this.setDescription(description);
         this.done = false;
@@ -53,7 +63,7 @@ public class TodoItem {
     }
 
     // Getters
-   public int getId () {
+    public int getId () {
         return id;
     }
     public String getTitle(){
@@ -88,6 +98,7 @@ public class TodoItem {
     }
 
     // Check if the task is overdue
+    @JsonIgnore
     public boolean isOverdue() {
         return LocalDate.now().isAfter(deadline);
     }
