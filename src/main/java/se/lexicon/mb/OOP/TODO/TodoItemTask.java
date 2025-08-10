@@ -14,7 +14,7 @@ public class TodoItemTask {
     // Constructor: requires a TodoItem and optionally an assignee
 
     @JsonCreator
-    public TodoItemTask(@JsonProperty("item") TodoItem todoItem,
+    public TodoItemTask(@JsonProperty("todoItem") TodoItem todoItem,
                         @JsonProperty("assignee") Person assignee) {
         this.setAssignee(assignee);
         this.setTodoItem(todoItem);
