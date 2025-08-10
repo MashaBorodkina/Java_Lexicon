@@ -4,6 +4,9 @@ import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class Person {
     // Fields
     private int id;
@@ -13,7 +16,10 @@ public class Person {
     private AppUser credentials;
 
     // Constructor without ID (ID is assigned in DAO)
-    public Person (String firstName, String lastName, String email) {
+    @JsonCreator
+    public Person (@JsonProperty("firstName") String firstName,
+                   @JsonProperty("lastName") String lastName,
+                   @JsonProperty("email") String email) {
         this.setFirstName(firstName);
         this.setLastName(lastName);
         this.setEmail(email);
