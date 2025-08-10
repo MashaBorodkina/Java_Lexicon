@@ -13,8 +13,10 @@ public class AppUserTest {
     void testConstructorAndGetters() {
         AppUser user = new AppUser("Maria", "password123", AppRole.ROLE_APP_USER);
         assertEquals("Maria", user.getUsername());
-        assertEquals("password123", user.getPassword());
         assertEquals (AppRole.ROLE_APP_USER, user.getRole());
+        assertNotEquals("password123", user.getPassword(), "password must be hashed");
+        assertTrue(user.checkPassword("password123"), "hash must verify against raw password");
+
     }
     @Test
     @DisplayName("Constructor should throw when username is empty")
