@@ -51,12 +51,18 @@ public class PersonDaoImpl implements PersonDao {
 
     @Override
     public Person persist (Person person) {
-        if (!persons.contains(person)) {
-            person.setId(PersonIdSequencer.getInstance().nextId());
-            persons.add(person);
-            return person;
+        if (person == null) return null;
+        String email = person.getEmail();
+        if (email == null || email.isBlank()) {
+            throw new IllegalArgumentException("Email cannot be null or empty");
         }
-        return null;
+        // reject duplicate emails (case-insensitive)
+        if (findByEmail(email) != null) {
+            return null;
+        }
+        person.setId(PersonIdSequencer.getInstance().nextId());
+        persons.add(person);
+        return person;
     }
 
     /**
