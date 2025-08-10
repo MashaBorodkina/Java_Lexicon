@@ -6,9 +6,9 @@ import java.time.LocalDate;
 
 public class main {
     public static void main(String[] args) {
-        TodoItemDaoImpl dao = TodoItemDaoImpl.getInstance();
+        /* TodoItemDaoImpl dao = TodoItemDaoImpl.getInstance();
 
-        // Load saved data
+          Load saved data
         dao.loadAll();
         System.out.println("Loaded items: " + dao.findAll());
 
@@ -19,8 +19,11 @@ public class main {
 
         dao.persist(newItem);
 
-        // Save changing
+           Save changing
         dao.saveAll();
         System.out.println("Saved new item: " + newItem);
+
+         */
     }
 }
+
