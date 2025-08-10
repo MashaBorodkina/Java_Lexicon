@@ -2,15 +2,20 @@ package se.lexicon.mb.OOP.TODO;
 
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import at.favre.lib.crypto.bcrypt.BCrypt;
 
 public class AppUser {
     private String username; // Username acts as a unique identifier (login) for AppUser
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)// Prevent password from being included in JSON output, but allow reading it from JSON input
+    //@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)// Prevent password from being included in JSON output, but allow reading it from JSON input
     private String password;
     private AppRole role; // Role of the user (ROLE_APP_USER or ROLE_APP_ADMIN)
 
     // Constructor with validation through setters
-    public AppUser (String username, String password, AppRole role) {
+    @JsonCreator
+    public AppUser (@JsonProperty("username") String username,
+                    @JsonProperty("password") String password,
+                    @JsonProperty("role") AppRole role) {
         this.setUsername(username);
         this.setPassword(password);
         this.setRole(role);
@@ -34,7 +39,13 @@ public class AppUser {
         if(password==null || password.trim().isEmpty()){
             throw new IllegalArgumentException("Password cannot be null or empty");
         }
-        this.password = password.trim();
+        //  Hash before storing
+        this.password = BCrypt.withDefaults().hashToString(12, password.trim().toCharArray());
+    }
+
+    // Check if the provided plain text password matches the stored hash
+    public boolean checkPassword(String rawPassword) {
+        return BCrypt.verifyer().verify(rawPassword.toCharArray(), this.password).verified;
     }
 
     // Setter for username with validation
