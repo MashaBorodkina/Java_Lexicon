@@ -2,14 +2,20 @@ package se.lexicon.mb.OOP.TODO;
 
 import java.util.Objects;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class TodoItemTask {
     private int id; // Unique identifier for each TodoItemTask
     private boolean assigned; // Indicates whether the task has been assigned (true if assignee != null)
     private TodoItem todoItem; // The TodoItem this task refers to (cannot be null)
-    private Person assignee; // The person assigned to this task (may be null)
+    private Person assignee; // The person assigned to this task (maybe null)
 
     // Constructor: requires a TodoItem and optionally an assignee
-    public TodoItemTask(TodoItem todoItem, Person assignee) {
+
+    @JsonCreator
+    public TodoItemTask(@JsonProperty("item") TodoItem todoItem,
+                        @JsonProperty("assignee") Person assignee) {
         this.setAssignee(assignee);
         this.setTodoItem(todoItem);
     }
